@@ -44,9 +44,9 @@ Output
 ## Solution
 
 **Language:** c_cpp  
-**Runtime:** 0.00 s  
+**Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T13:02:28.631Z  
+**Submitted:** 2026-11-28T13:10:43.063Z  
 
 ```c_cpp
 #include <iostream>
