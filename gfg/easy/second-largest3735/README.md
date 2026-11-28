@@ -30,33 +30,25 @@ Explanation: The largest element of the array is 10 and the second largest eleme
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 0.17 s  
+**Language:** Python  
+**Runtime:** 0.24 s  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T13:45:10.448Z  
+**Submitted:** 2026-11-28T13:45:43.249Z  
 
-```cpp
+```py
+class Solution:
+    def getSecondLargest(self, arr):
+        largest = -1
+        second_largest = -1
 
-class Solution {
-  public:
-    int getSecondLargest(vector<int> &arr) {
-        int largest = -1;
-        int secondLargest = -1;
+        for num in arr:
+            if num > largest:
+                second_largest = largest
+                largest = num
+            elif num < largest and num > second_largest:
+                second_largest = num
 
-        for (int num : arr) {
-            if (num > largest) {
-                secondLargest = largest;
-                largest = num;
-            }
-            else if (num < largest && num > secondLargest) {
-                secondLargest = num;
-            }
-        }
-
-        return secondLargest;
-    }
-};
-
+        return second_largest
 ```
 
 ---
