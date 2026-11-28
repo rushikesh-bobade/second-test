@@ -60,9 +60,9 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Go  
-**Runtime:** 1 ms (beats 78.49%)  
-**Memory:** 6.6 MB (beats 21.45%)  
-**Submitted:** 2026-11-28T12:40:30.620Z  
+**Runtime:** 0 ms  
+**Memory:** 4.7 MB  
+**Submitted:** 2026-11-28T12:40:25.597Z  
 
 ```go
 func twoSum(nums []int, target int) []int {
