@@ -13,7 +13,7 @@ You can return the answer in any order.
  
 
 Original
-Java
+TypeScript
  **Example 1:** 
 
  **Input:**  `nums = [2,7,11,15], target = 9`
@@ -59,25 +59,26 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 
 ## Solution
 
-**Language:** Java  
+**Language:** TypeScript  
 **Runtime:** 0 ms  
-**Memory:** 41.5 MB  
-**Submitted:** 2026-11-28T12:38:46.100Z  
+**Memory:** 55.8 MB  
+**Submitted:** 2026-11-28T12:39:55.130Z  
 
-```java
-class Solution {
-    public int[] twoSum(int[] nums, int target) {
-        int mn=0;
-        Map<Integer,Integer>mpp=new HashMap<>();
-        for(int i=0;i<nums.length;i++){
-            mn=target-nums[i];
-            if(mpp.containsKey(mn)){
-                return new int[] {mpp.get(mn),i};
-            }
-            mpp.put(nums[i],i);
+```ts
+function twoSum(nums: number[], target: number): number[] {
+    const seen = new Map<number, number>();
+
+    for (let i = 0; i < nums.length; i++) {
+        const complement = target - nums[i];
+
+        if (seen.has(complement)) {
+            return [seen.get(complement)!, i];
         }
-        return new int[] {-1,-1};
+
+        seen.set(nums[i], i);
     }
+
+    return [];
 }
 ```
 
