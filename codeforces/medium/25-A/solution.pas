@@ -1,25 +1,33 @@
-fun main() {
-    val n = readLine()!!.toInt()
-    val arr = readLine()!!.trim().split(" ").map { it.toInt() }
 
-    var evenIndex = -1
-    var oddIndex = -1
-    var evenCount = 0
-    var oddCount = 0
+var
+  n, i, x: integer;
+  evenCount, oddCount: integer;
+  evenIndex, oddIndex: integer;
 
-    for (i in arr.indices) {
-        if (arr[i] % 2 == 0) {
-            evenCount++
-            evenIndex = i + 1
-        } else {
-            oddCount++
-            oddIndex = i + 1
-        }
-    }
+begin
+  readln(n);
 
-    if (evenCount == 1) {
-        println(evenIndex)
-    } else {
-        println(oddIndex)
-    }
-}
+  evenCount := 0;
+  oddCount := 0;
+
+  for i := 1 to n do
+  begin
+    read(x);
+
+    if x mod 2 = 0 then
+    begin
+      evenCount := evenCount + 1;
+      evenIndex := i;
+    end
+    else
+    begin
+      oddCount := oddCount + 1;
+      oddIndex := i;
+    end;
+  end;
+
+  if evenCount = 1 then
+    writeln(evenIndex)
+  else
+    writeln(oddIndex);
+end.
