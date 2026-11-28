@@ -13,7 +13,7 @@ You can return the answer in any order.
  
 
 Original
-Python3
+Java
  **Example 1:** 
 
  **Input:**  `nums = [2,7,11,15], target = 9`
@@ -59,23 +59,26 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 
 ## Solution
 
-**Language:** Python  
-**Runtime:** 1 ms (beats 66.21%)  
-**Memory:** 20.3 MB (beats 45.97%)  
-**Submitted:** 2026-11-28T12:38:09.445Z  
+**Language:** Java  
+**Runtime:** 0 ms  
+**Memory:** 41.5 MB  
+**Submitted:** 2026-11-28T12:38:46.100Z  
 
-```py
-class Solution:
-    def twoSum(self, nums: List[int], target: int) -> List[int]:
-        seen = {}
-
-        for i, num in enumerate(nums):
-            complement = target - num
-
-            if complement in seen:
-                return [seen[complement], i]
-
-            seen[num] = i
+```java
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        int mn=0;
+        Map<Integer,Integer>mpp=new HashMap<>();
+        for(int i=0;i<nums.length;i++){
+            mn=target-nums[i];
+            if(mpp.containsKey(mn)){
+                return new int[] {mpp.get(mn),i};
+            }
+            mpp.put(nums[i],i);
+        }
+        return new int[] {-1,-1};
+    }
+}
 ```
 
 ---
