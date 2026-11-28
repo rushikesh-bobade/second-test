@@ -44,30 +44,14 @@ NO
 
 ## Solution
 
-**Language:** JavaScript  
+**Language:** Python  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T13:10:24.113Z  
+**Submitted:** 2026-11-28T13:08:54.675Z  
 
-```js
-function Lapindromes(tests) {
-    let t = parseInt(tests[0]);
-    for (let i = 1; i <= t; i++) {
-        let word = tests[i];
-        // Write your code here
-    }
-}
+```py
+# cook your dish here
 
-process.stdin.setEncoding('utf8');
-let input = '';
-process.stdin.on('data', function(chunk) {
-    input += chunk;
-});
-
-process.stdin.on('end', function() {
-    const tests = input.trim().split('\n');
-    Lapindromes(tests);
-});
 ```
 
 ---
