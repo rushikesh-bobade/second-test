@@ -13,7 +13,7 @@ You can return the answer in any order.
  
 
 Original
-TypeScript
+Go
  **Example 1:** 
 
  **Input:**  `nums = [2,7,11,15], target = 9`
@@ -59,26 +59,26 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 
 ## Solution
 
-**Language:** TypeScript  
-**Runtime:** 1 ms (beats 92.35%)  
-**Memory:** 61.9 MB (beats 13.80%)  
-**Submitted:** 2026-11-28T12:39:59.866Z  
+**Language:** Go  
+**Runtime:** 1 ms (beats 78.49%)  
+**Memory:** 6.6 MB (beats 21.45%)  
+**Submitted:** 2026-11-28T12:40:30.620Z  
 
-```ts
-function twoSum(nums: number[], target: number): number[] {
-    const seen = new Map<number, number>();
+```go
+func twoSum(nums []int, target int) []int {
+    seen := make(map[int]int)
 
-    for (let i = 0; i < nums.length; i++) {
-        const complement = target - nums[i];
+    for i, num := range nums {
+        complement := target - num
 
-        if (seen.has(complement)) {
-            return [seen.get(complement)!, i];
+        if j, exists := seen[complement]; exists {
+            return []int{j, i}
         }
 
-        seen.set(nums[i], i);
+        seen[num] = i
     }
 
-    return [];
+    return []int{}
 }
 ```
 
