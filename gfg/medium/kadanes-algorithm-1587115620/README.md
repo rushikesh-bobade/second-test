@@ -29,22 +29,25 @@ Explanation: The subarray [5, 4, 1, 7, 8] has the largest sum 25.
 
 ## Solution
 
-**Language:** Python  
-**Runtime:** 0.62 s  
+**Language:** C#  
+**Runtime:** 0.24 s  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T14:37:03.386Z  
+**Submitted:** 2026-11-28T14:37:47.532Z  
 
-```py
-class Solution:
-    def maxSubarraySum(self, arr):
-        current_sum = arr[0]
-        max_sum = arr[0]
+```cs
+class Solution {
+    public int maxSubarraySum(int[] arr) {
+        int currentSum = arr[0];
+        int maxSum = arr[0];
 
-        for i in range(1, len(arr)):
-            current_sum = max(arr[i], current_sum + arr[i])
-            max_sum = max(max_sum, current_sum)
+        for (int i = 1; i < arr.Length; i++) {
+            currentSum = Math.Max(arr[i], currentSum + arr[i]);
+            maxSum = Math.Max(maxSum, currentSum);
+        }
 
-        return max_sum
+        return maxSum;
+    }
+}
 ```
 
 ---
