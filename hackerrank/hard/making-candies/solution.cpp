@@ -18,77 +18,86 @@ vector<string> split(const string &);
  */
 
 
+
 long minimumPasses(long m, long w, long p, long n) {
-    long long machines = m;
-    long long workers = w;
-    long long price = p;
-    long long target = n;
+    using ll = __int128_t;
 
-    long long candies = 0;
-    long long passes = 0;
+    ll machines = m;
+    ll workers = w;
+    ll price = p;
+    ll target = n;
 
-    long long best = (target + machines * workers - 1)
-                     / (machines * workers);
+    ll candies = 0;
+    ll passes = 0;
+
+    auto ceilDiv = [](ll a, ll b) -> ll {
+        return a / b + (a % b != 0);
+    };
+
+    ll production = machines * workers;
+    ll best = ceilDiv(target, production);
 
     while (passes < best) {
 
-        long long production = machines * workers;
+        production = machines * workers;
 
-        // Calculate how many passes are needed to afford upgrades
+        // If candies are insufficient, wait for more production
         if (candies < price) {
-            long long needed = (price - candies + production - 1)
-                               / production;
+            ll needed = ceilDiv(price - candies, production);
 
-            passes += needed;
-            candies += needed * production;
+            // Check whether waiting is already better
+            ll remaining = ceilDiv(
+                target - candies, production
+            );
 
-            if (passes >= best) {
+            if (needed >= best - passes ||
+                remaining <= needed) {
                 break;
             }
+
+            candies += needed * production;
+            passes += needed;
         }
 
-        // Purchase as many upgrades as possible
-        long long buy = candies / price;
+        // Purchase maximum possible upgrades
+        ll buy = candies / price;
         candies %= price;
 
         // Balance machines and workers
-        long long half = buy / 2;
-
-        if (machines < workers) {
-            long long diff = workers - machines;
-            long long change = min(buy, diff);
-
-            machines += change;
-            buy -= change;
-        } else {
-            long long diff = machines - workers;
-            long long change = min(buy, diff);
+        if (machines > workers) {
+            ll diff = machines - workers;
+            ll change = min(buy, diff);
 
             workers += change;
+            buy -= change;
+        } else {
+            ll diff = workers - machines;
+            ll change = min(buy, diff);
+
+            machines += change;
             buy -= change;
         }
 
         machines += buy / 2;
         workers += buy - buy / 2;
 
-        // Complete one pass
+        // One more production pass
         passes++;
 
         production = machines * workers;
         candies += production;
 
-        // Calculate minimum possible remaining passes
-        long long remaining = target > candies
-                              ? target - candies
-                              : 0;
+        // Update best answer
+        ll remaining = target > candies
+                       ? target - candies
+                       : 0;
 
-        long long extra = (remaining + production - 1)
-                          / production;
+        ll extra = ceilDiv(remaining, production);
 
         best = min(best, passes + extra);
     }
 
-    return best;
+    return (long)best;
 }
 
 
