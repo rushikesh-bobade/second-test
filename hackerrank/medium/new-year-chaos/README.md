@@ -56,9 +56,9 @@ For $100\%$ score $1 \le n \le 10^5 $
 ## Solution
 
 **Language:** Go  
-**Runtime:** 3 ms  
-**Memory:** 2.2 MB  
-**Submitted:** 2026-11-28T12:47:02.010Z  
+**Runtime:** N/A  
+**Memory:** N/A  
+**Submitted:** 2026-11-28T12:47:21.299Z  
 
 ```go
 package main
