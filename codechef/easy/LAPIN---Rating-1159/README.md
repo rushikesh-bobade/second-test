@@ -45,12 +45,26 @@ NO
 ## Solution
 
 **Language:** Python  
-**Runtime:** N/A  
+**Runtime:** 0.02 s  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T13:08:52.256Z  
+**Submitted:** 2026-11-28T13:10:07.911Z  
 
 ```py
-# cook your dish here
+
+t = int(input())
+
+for _ in range(t):
+    s = input().strip()
+
+    n = len(s)
+
+    left = s[:n // 2]
+    right = s[(n + 1) // 2:]
+
+    if sorted(left) == sorted(right):
+        print("YES")
+    else:
+        print("NO")
 
 ```
 
