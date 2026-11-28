@@ -102,61 +102,81 @@ There is no overlapping for the two rectangles hence the area is
 
 ## Solution
 
-**Language:** Python  
+**Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T13:26:27.498Z  
+**Submitted:** 2026-11-28T13:27:11.280Z  
 
-```py
-def rectangleArea(n, rec):
-    events = []
-    ys = set()
+```java
+import java.util.*;
 
-    for x1, y1, x2, y2 in rec:
-        if x1 == x2 or y1 == y2:
-            continue
+public class Solution {
 
-        events.append((x1, 1, y1, y2))
-        events.append((x2, -1, y1, y2))
+    public static int rectangleArea(int n, int[][] rectangles) {
 
-        ys.add(y1)
-        ys.add(y2)
+        TreeSet<Integer> ySet = new TreeSet<>();
+        ArrayList<int[]> events = new ArrayList<>();
 
-    if not events:
-        return 0
+        for (int[] r : rectangles) {
+            int x1 = r[0], y1 = r[1];
+            int x2 = r[2], y2 = r[3];
 
-    ys = sorted(ys)
-    y_index = {y: i for i, y in enumerate(ys)}
+            if (x1 == x2 || y1 == y2) continue;
 
-    events.sort()
+            events.add(new int[]{x1, 1, y1, y2});
+            events.add(new int[]{x2, -1, y1, y2});
 
-    count = [0] * (len(ys) - 1)
-    total_area = 0
+            ySet.add(y1);
+            ySet.add(y2);
+        }
 
-    prev_x = events[0][0]
+        if (events.isEmpty()) return 0;
 
-    for x, typ, y1, y2 in events:
+        ArrayList<Integer> ys = new ArrayList<>(ySet);
 
-        # Calculate covered vertical length
-        covered_y = 0
+        HashMap<Integer, Integer> index = new HashMap<>();
 
-        for i in range(len(count)):
-            if count[i] > 0:
-                covered_y += ys[i + 1] - ys[i]
+        for (int i = 0; i < ys.size(); i++) {
+            index.put(ys.get(i), i);
+        }
 
-        # Add area covered since previous x
-        total_area += (x - prev_x) * covered_y
+        events.sort((a, b) -> Integer.compare(a[0], b[0]));
 
-        # Update coverage
-        start = y_index[y1]
-        end = y_index[y2]
+        int[] count = new int[ys.size()];
+        long area = 0;
 
-        for i in range(start, end):
-            count[i] += typ
+        int prevX = events.get(0)[0];
 
-        prev_x = x
+        for (int[] event : events) {
 
-    return total_area
+            int x = event[0];
+            int type = event[1];
+            int y1 = event[2];
+            int y2 = event[3];
+
+            long coveredY = 0;
+
+            for (int i = 0; i < ys.size() - 1; i++) {
+                if (count[i] > 0) {
+                    coveredY += (long) ys.get(i + 1) - ys.get(i);
+                }
+            }
+
+            area += ((long) x - prevX) * coveredY;
+
+            int start = index.get(y1);
+            int end = index.get(y2);
+
+            for (int i = start; i < end; i++) {
+                count[i] += type;
+            }
+
+            prevX = x;
+        }
+
+        return (int) area;
+    }
+}
 ```
 
 ---
