@@ -55,96 +55,78 @@ For $100\%$ score $1 \le n \le 10^5 $
 
 ## Solution
 
-**Language:** Go  
+**Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T12:47:21.299Z  
+**Submitted:** 2026-11-28T12:48:35.859Z  
 
-```go
-package main
+```java
+import java.io.*;
+import java.math.*;
+import java.security.*;
+import java.text.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.*;
+import java.util.regex.*;
+import java.util.stream.*;
+import static java.util.stream.Collectors.joining;
+import static java.util.stream.Collectors.toList;
 
-import (
-    "bufio"
-    "fmt"
-    "io"
-    "os"
-    "strconv"
-    "strings"
-)
+class Result {
 
-/*
- * Complete the 'minimumBribes' function below.
- *
- * The function accepts INTEGER_ARRAY q as parameter.
- */
+    /*
+     * Complete the 'minimumBribes' function below.
+     *
+     * The function accepts INTEGER_ARRAY q as parameter.
+     */
 
-func minimumBribes(q []int32) {
-    bribes := 0
+    public static void minimumBribes(List<Integer> q) {
+      int bribes = 0;
 
-    for i := 0; i < len(q); i++ {
+    for (int i = 0; i < q.size(); i++) {
 
-        // Check if a person has moved forward more than 2 positions
-        if q[i]-int32(i+1) > 2 {
-            fmt.Println("Too chaotic")
-            return
+        // Check if anyone has moved forward more than 2 positions
+        if (q.get(i) - (i + 1) > 2) {
+            System.out.println("Too chaotic");
+            return;
         }
 
-        // Check how many people bribed this person
-        start := q[i] - 2
-        if start < 1 {
-            start = 1
-        }
-
-        for j := start - 1; j < int32(i); j++ {
-            if q[j] > q[i] {
-                bribes++
+        // Check for bribes
+        for (int j = Math.max(0, q.get(i) - 2); j < i; j++) {
+            if (q.get(j) > q.get(i)) {
+                bribes++;
             }
         }
     }
 
-    fmt.Println(bribes)
+    System.out.println(bribes);
 
-}
-
-func main() {
-    reader := bufio.NewReaderSize(os.Stdin, 16 * 1024 * 1024)
-
-    tTemp, err := strconv.ParseInt(strings.TrimSpace(readLine(reader)), 10, 64)
-    checkError(err)
-    t := int32(tTemp)
-
-    for tItr := 0; tItr < int(t); tItr++ {
-        nTemp, err := strconv.ParseInt(strings.TrimSpace(readLine(reader)), 10, 64)
-        checkError(err)
-        n := int32(nTemp)
-
-        qTemp := strings.Split(strings.TrimSpace(readLine(reader)), " ")
-
-        var q []int32
-
-        for i := 0; i < int(n); i++ {
-            qItemTemp, err := strconv.ParseInt(qTemp[i], 10, 64)
-            checkError(err)
-            qItem := int32(qItemTemp)
-            q = append(q, qItem)
-        }
-
-        minimumBribes(q)
-    }
-}
-
-func readLine(reader *bufio.Reader) string {
-    str, _, err := reader.ReadLine()
-    if err == io.EOF {
-        return ""
     }
 
-    return strings.TrimRight(string(str), "\r\n")
 }
 
-func checkError(err error) {
-    if err != nil {
-        panic(err)
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
+
+        int t = Integer.parseInt(bufferedReader.readLine().trim());
+
+        IntStream.range(0, t).forEach(tItr -> {
+            try {
+                int n = Integer.parseInt(bufferedReader.readLine().trim());
+
+                List<Integer> q = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
+                    .map(Integer::parseInt)
+                    .collect(toList());
+
+                Result.minimumBribes(q);
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
+        });
+
+        bufferedReader.close();
     }
 }
 
