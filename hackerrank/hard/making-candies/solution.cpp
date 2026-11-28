@@ -17,56 +17,70 @@ vector<string> split(const string &);
  *  4. LONG_INTEGER n
  */
 
+
 long minimumPasses(long m, long w, long p, long n) {
-
-    long long candies = 0;
-    long long passes = 0;
-
     long long machines = m;
     long long workers = w;
     long long price = p;
     long long target = n;
 
-    long long best = (target + machines * workers - 1) /
-                     (machines * workers);
+    long long candies = 0;
+    long long passes = 0;
+
+    long long best = (target + machines * workers - 1)
+                     / (machines * workers);
 
     while (passes < best) {
 
-        // Calculate production
         long long production = machines * workers;
 
-        // If we cannot afford an upgrade
+        // Calculate how many passes are needed to afford upgrades
         if (candies < price) {
             long long needed = (price - candies + production - 1)
                                / production;
 
             passes += needed;
             candies += needed * production;
+
+            if (passes >= best) {
+                break;
+            }
         }
 
-        if (passes >= best) {
-            break;
-        }
-
-        // Purchase machines or hire workers
+        // Purchase as many upgrades as possible
         long long buy = candies / price;
         candies %= price;
 
-        long long total = machines + workers + buy;
+        // Balance machines and workers
+        long long half = buy / 2;
 
-        machines = total / 2;
-        workers = total - machines;
+        if (machines < workers) {
+            long long diff = workers - machines;
+            long long change = min(buy, diff);
 
-        // Produce candies for the next pass
+            machines += change;
+            buy -= change;
+        } else {
+            long long diff = machines - workers;
+            long long change = min(buy, diff);
+
+            workers += change;
+            buy -= change;
+        }
+
+        machines += buy / 2;
+        workers += buy - buy / 2;
+
+        // Complete one pass
         passes++;
-        candies += machines * workers;
-
-        // Calculate remaining passes
-        long long remaining = (target > candies)
-                              ? (target - candies)
-                              : 0;
 
         production = machines * workers;
+        candies += production;
+
+        // Calculate minimum possible remaining passes
+        long long remaining = target > candies
+                              ? target - candies
+                              : 0;
 
         long long extra = (remaining + production - 1)
                           / production;
@@ -75,8 +89,8 @@ long minimumPasses(long m, long w, long p, long n) {
     }
 
     return best;
-
 }
+
 
 int main()
 {
