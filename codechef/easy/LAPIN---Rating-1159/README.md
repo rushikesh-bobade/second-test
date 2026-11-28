@@ -44,28 +44,30 @@ NO
 
 ## Solution
 
-**Language:** Python  
-**Runtime:** 0.02 s  
+**Language:** JavaScript  
+**Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T13:10:07.911Z  
+**Submitted:** 2026-11-28T13:10:24.113Z  
 
-```py
+```js
+function Lapindromes(tests) {
+    let t = parseInt(tests[0]);
+    for (let i = 1; i <= t; i++) {
+        let word = tests[i];
+        // Write your code here
+    }
+}
 
-t = int(input())
+process.stdin.setEncoding('utf8');
+let input = '';
+process.stdin.on('data', function(chunk) {
+    input += chunk;
+});
 
-for _ in range(t):
-    s = input().strip()
-
-    n = len(s)
-
-    left = s[:n // 2]
-    right = s[(n + 1) // 2:]
-
-    if sorted(left) == sorted(right):
-        print("YES")
-    else:
-        print("NO")
-
+process.stdin.on('end', function() {
+    const tests = input.trim().split('\n');
+    Lapindromes(tests);
+});
 ```
 
 ---
