@@ -101,61 +101,71 @@ In the second sample test, even if you buy all cards, you can't jump to any cell
 
 ## Solution
 
-**Language:** Kotlin  
+**Language:** Java  
 **Runtime:** 0 ms  
 **Memory:** 0 KB  
-**Submitted:** 2026-11-28T13:38:07.681Z  
+**Submitted:** 2026-11-28T13:43:10.098Z  
 
-```kt
+```java
 
-import java.io.BufferedReader
-import java.io.InputStreamReader
-import java.util.StringTokenizer
+import java.util.*;
+import java.io.*;
 
-fun gcd(a: Long, b: Long): Long {
-    var x = a
-    var y = b
+public class Main {
 
-    while (y != 0L) {
-        val temp = y
-        y = x % y
-        x = temp
+    static int gcd(int a, int b) {
+        while (b != 0) {
+            int t = a % b;
+            a = b;
+            b = t;
+        }
+        return a;
     }
 
-    return x
-}
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
 
-fun main() {
-    val br = BufferedReader(InputStreamReader(System.`in`))
+        int n = sc.nextInt();
 
-    val n = br.readLine().trim().toInt()
+        int[] l = new int[n];
+        int[] c = new int[n];
 
-    val lengths = StringTokenizer(br.readLine())
-    val costs = StringTokenizer(br.readLine())
-
-    val dp = HashMap<Long, Long>()
-    dp[0L] = 0L
-
-    repeat(n) {
-        val l = lengths.nextToken().toLong()
-        val c = costs.nextToken().toLong()
-
-        val next = HashMap(dp)
-
-        for ((g, cost) in dp) {
-            val newGcd = gcd(g, l)
-            val newCost = cost + c
-
-            if (newCost < (next[newGcd] ?: Long.MAX_VALUE)) {
-                next[newGcd] = newCost
-            }
+        for (int i = 0; i < n; i++) {
+            l[i] = sc.nextInt();
         }
 
-        dp.clear()
-        dp.putAll(next)
-    }
+        for (int i = 0; i < n; i++) {
+            c[i] = sc.nextInt();
+        }
 
-    println(dp[1L] ?: -1L)
+        HashMap<Integer, Long> dp = new HashMap<>();
+        dp.put(0, 0L);
+
+        for (int i = 0; i < n; i++) {
+
+            HashMap<Integer, Long> ndp = new HashMap<>(dp);
+
+            for (Map.Entry<Integer, Long> entry : dp.entrySet()) {
+
+                int g = entry.getKey();
+                long cost = entry.getValue();
+
+                int ng = gcd(g, l[i]);
+                long nc = cost + c[i];
+
+                ndp.put(ng, Math.min(
+                    ndp.getOrDefault(ng, Long.MAX_VALUE),
+                    nc
+                ));
+            }
+
+            dp = ndp;
+        }
+
+        System.out.println(dp.getOrDefault(1, -1L));
+
+        sc.close();
+    }
 }
 
 ```
