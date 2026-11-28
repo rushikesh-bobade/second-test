@@ -31,84 +31,62 @@ The second line contains $n$ space-separated integers representing the array's e
 
 ## Solution
 
-**Language:** Go  
+**Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-11-28T12:44:39.468Z  
+**Submitted:** 2026-11-28T12:45:44.906Z  
 
-```go
-package main
+```java
+import java.io.*;
+import java.math.*;
+import java.security.*;
+import java.text.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.util.function.*;
+import java.util.regex.*;
+import java.util.stream.*;
+import static java.util.stream.Collectors.joining;
+import static java.util.stream.Collectors.toList;
 
-import (
-    "bufio"
-    "fmt"
-    "io"
-    "os"
-    "strconv"
-    "strings"
-)
+class Result {
 
-/*
- * Complete the 'simpleArraySum' function below.
- *
- * The function is expected to return an INTEGER.
- * The function accepts INTEGER_ARRAY ar as parameter.
- */
+    /*
+     * Complete the 'simpleArraySum' function below.
+     *
+     * The function is expected to return an INTEGER.
+     * The function accepts INTEGER_ARRAY ar as parameter.
+     */
 
-func simpleArraySum(ar []int32) int32 {
-     var sum int32 = 0
-
-    for _, num := range ar {
-        sum += num
+   
+    public static int simpleArraySum(List<Integer> ar) {
+        int sum = 0;
+        for (int num : ar) {
+            sum += num;
+        }
+        return sum;
     }
-
-    return sum
 
 }
 
-func main() {
-    reader := bufio.NewReaderSize(os.Stdin, 16 * 1024 * 1024)
+public class Solution {
+    public static void main(String[] args) throws IOException {
+        BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(System.in));
+        BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(System.getenv("OUTPUT_PATH")));
 
-    stdout, err := os.Create(os.Getenv("OUTPUT_PATH"))
-    checkError(err)
+        int arCount = Integer.parseInt(bufferedReader.readLine().trim());
 
-    defer stdout.Close()
+        List<Integer> ar = Stream.of(bufferedReader.readLine().replaceAll("\\s+$", "").split(" "))
+            .map(Integer::parseInt)
+            .collect(toList());
 
-    writer := bufio.NewWriterSize(stdout, 16 * 1024 * 1024)
+        int result = Result.simpleArraySum(ar);
 
-    arCount, err := strconv.ParseInt(strings.TrimSpace(readLine(reader)), 10, 64)
-    checkError(err)
+        bufferedWriter.write(String.valueOf(result));
+        bufferedWriter.newLine();
 
-    arTemp := strings.Split(strings.TrimSpace(readLine(reader)), " ")
-
-    var ar []int32
-
-    for i := 0; i < int(arCount); i++ {
-        arItemTemp, err := strconv.ParseInt(arTemp[i], 10, 64)
-        checkError(err)
-        arItem := int32(arItemTemp)
-        ar = append(ar, arItem)
-    }
-
-    result := simpleArraySum(ar)
-
-    fmt.Fprintf(writer, "%d\n", result)
-
-    writer.Flush()
-}
-
-func readLine(reader *bufio.Reader) string {
-    str, _, err := reader.ReadLine()
-    if err == io.EOF {
-        return ""
-    }
-
-    return strings.TrimRight(string(str), "\r\n")
-}
-
-func checkError(err error) {
-    if err != nil {
-        panic(err)
+        bufferedReader.close();
+        bufferedWriter.close();
     }
 }
 
